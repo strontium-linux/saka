@@ -1,7 +1,5 @@
 #!/bin/bash
 
-python -m venv .venv
-
+python3.12 -m venv .venv
 source .venv/bin/activate
-
-pip install -r requirements.txt
+pip install -e ".[dev]"
