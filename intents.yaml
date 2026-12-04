@@ -3,6 +3,4 @@ intents:
   GetTime:
     data:
       - sentences:
-        - "[what] [is] [the] [current] time [now]"
-        slots:
-          domain: "time"
+        - "what [is] [the] [current] time [now]"
