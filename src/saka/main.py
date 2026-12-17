@@ -1,13 +1,18 @@
-import yaml, hassil
+import yaml, hassil, argparse
 from dotenv import load_dotenv
 from pathlib import Path
 from saka.utils.intents import parse_intent
 from saka.utils.response import generate_response
 from saka.utils.speech import setup_voice, generate_speech
-from saka.utils.rvc import convert_audio
+from saka.utils.rvc import convert_audio, apply_rvc_config
 from saka.utils.playback import playback_audio
 from saka.utils.speech_to_text import listen_to_audio, transcribe
 from saka.utils.wake import listen_for_wakeword
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--rvc", type=bool, default=False, help="Use RVC")
+args = parser.parse_args()
+use_rvc: bool = args.rvc
 
 
 def on_wakeword(intents):
@@ -22,9 +27,11 @@ def on_wakeword(intents):
     print(response)
 
     generate_speech(response)
-    convert_audio("miku", "models/miku.pth", "models/miku.index")
 
-    playback_audio("audio/out_edited.wav")
+    if use_rvc:
+        convert_audio("miku")
+
+    playback_audio("audio/out_edited.wav" if use_rvc else "audio/out.wav")
 
     print("Reached the end of on_wakeword")
 
@@ -40,6 +47,8 @@ def main():
     intents = hassil.Intents.from_dict(intents_dict)
 
     setup_voice()
+    if use_rvc:
+        apply_rvc_config("miku", "models/miku.pth", "models/miku.index")
 
     listen_for_wakeword(lambda: on_wakeword(intents))
 

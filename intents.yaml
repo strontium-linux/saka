@@ -4,6 +4,7 @@ intents:
     data:
       - sentences:
         - "what [is] [the] [current] time [now]"
+        - "what time is it"
   GetDate:
     data:
       - sentences:
