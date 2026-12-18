@@ -32,6 +32,11 @@ def broadcast_message(message: str):
     broadcast_raw(broadcast_data)
 
 
+def broadcast_prompt(prompt: str):
+    broadcast_data = {"type": "prompt", "content": prompt}
+    broadcast_raw(broadcast_data)
+
+
 def broadcast_raw(raw: object):
     if loop is None:
         return

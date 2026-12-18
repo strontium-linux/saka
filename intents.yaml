@@ -73,13 +73,14 @@ intents:
     data:
       - sentences:
         - "search wikipedia for {wiki_query}"
-        - "what [is] {wiki_query}"
-        - "who [is] {wiki_query}"
+        - "what [is] [the] {wiki_query}"
+        - "who [is] [the] {wiki_query}"
   WebSearch:
     data:
       - sentences:
         - "search [the] [web] for {search_query}"
         - "when [is] {search_query}"
+        - "where [is] {search_query}"
         - "why [is] {search_query}"
         - "how [does] {search_query}"
 lists:
@@ -120,3 +121,4 @@ skip_words:
   - "could you"
   - "hey"
   - "yo"
+  - "hey strontium"

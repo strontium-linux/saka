@@ -13,10 +13,14 @@ CHUNK_SIZE = 1280
 THRESHOLD = 0.5
 
 wakeword_detected = False
+busy = False
 
 
 def audio_callback(indata: np.ndarray, frames: int, time, status: sd.CallbackFlags):
     global wakeword_detected
+
+    if wakeword_detected or busy:
+        return
 
     chunk = indata[:, 0].copy()
 
@@ -28,6 +32,13 @@ def audio_callback(indata: np.ndarray, frames: int, time, status: sd.CallbackFla
         print("Wake word detected")
         wakeword_detected = True
         stop_playback()
+
+
+def set_busy(value: bool):
+    global busy
+    if not value:
+        model.reset()
+    busy = value
 
 
 def listen_for_wakeword(on_wakeword: Callable[[], None]):
@@ -44,7 +55,11 @@ def listen_for_wakeword(on_wakeword: Callable[[], None]):
 
         while True:
             if wakeword_detected:
-                on_wakeword()
                 wakeword_detected = False
+                set_busy(True)
+                try:
+                    on_wakeword()
+                finally:
+                    set_busy(False)
 
             sd.sleep(100)

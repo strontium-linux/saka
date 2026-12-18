@@ -5,13 +5,14 @@ from saka.utils.intents import parse_intent
 from saka.utils.response import generate_response
 from saka.utils.speech import setup_voice, generate_speech
 from saka.utils.rvc import convert_audio, apply_rvc_config
-from saka.utils.playback import playback_audio, stop_playback
+from saka.utils.playback import playback_audio
 from saka.utils.speech_to_text import listen_to_audio, transcribe
-from saka.utils.wake import listen_for_wakeword
+from saka.utils.wake import listen_for_wakeword, set_busy
 from saka.server.server import (
     start_websocket_server,
     broadcast_message,
     broadcast_listening,
+    broadcast_prompt,
 )
 
 parser = argparse.ArgumentParser()
@@ -29,6 +30,8 @@ def on_wakeword(intents):
     sentence = transcribe()
     print(sentence)
 
+    broadcast_prompt(sentence)
+
     intent = parse_intent(sentence, intents)
     response = generate_response(intent)
     print(response)
@@ -39,6 +42,8 @@ def on_wakeword(intents):
 
     if use_rvc:
         convert_audio("miku")
+
+    set_busy(False)
 
     playback_audio("audio/out_edited.wav" if use_rvc else "audio/out.wav")
 
