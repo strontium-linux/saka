@@ -2,6 +2,7 @@ import openwakeword
 import sounddevice as sd
 import numpy as np
 from typing import cast, Callable
+from saka.utils.playback import stop_playback
 
 model = openwakeword.Model(
     wakeword_models=["wakeword/hey_strontium.onnx"], inference_framework="onnx"
@@ -23,9 +24,10 @@ def audio_callback(indata: np.ndarray, frames: int, time, status: sd.CallbackFla
 
     score = prediction["hey_strontium"]
 
-    if score >= 0.5:
+    if score >= THRESHOLD:
         print("Wake word detected")
         wakeword_detected = True
+        stop_playback()
 
 
 def listen_for_wakeword(on_wakeword: Callable[[], None]):

@@ -2,6 +2,8 @@ import hassil, pyjokes, pyroasts, random
 from datetime import datetime
 from num2words import num2words
 from saka.integrations.home_assistant import process_ha_conversation
+from saka.integrations.wikipedia import search_wikipedia
+from saka.integrations.ddgs import search_web
 
 
 def generate_response(intent: hassil.RecognizeResult | None) -> str:
@@ -113,6 +115,24 @@ def generate_response(intent: hassil.RecognizeResult | None) -> str:
         ]
 
         return f"{random.choice(responses)}, you should {indecisive_action}"
+    elif intent_name == "WikiSearch":
+        query = slots.get("wiki_query")
+        if query is None:
+            return "Please state what you want to search"
+
+        wikipedia_result = search_wikipedia(query)
+        if wikipedia_result is not None:
+            print(f"Wiki result: {wikipedia_result}")
+            return wikipedia_result
+
+        return search_web(intent.original_text)
+    elif intent_name == "WebSearch":
+        if intent.original_text:
+            query = slots.get("search_query")
+            if query is None:
+                return "Please state what you want to search"
+            return search_web(query)
+        return search_web(intent.original_text)
     else:
         return "Sorry, I couldn't understand"
 

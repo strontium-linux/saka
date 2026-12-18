@@ -21,6 +21,9 @@ dependencies = [
 	"silero-vad",
 	"torch",
 	"num2words",
+	"websockets",
+	"ddgs",
+	"wikipedia-api",
 ]
 
 [project.scripts]

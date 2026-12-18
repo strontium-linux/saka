@@ -1,13 +1,18 @@
-import yaml, hassil, argparse
+import yaml, hassil, argparse, threading
 from dotenv import load_dotenv
 from pathlib import Path
 from saka.utils.intents import parse_intent
 from saka.utils.response import generate_response
 from saka.utils.speech import setup_voice, generate_speech
 from saka.utils.rvc import convert_audio, apply_rvc_config
-from saka.utils.playback import playback_audio
+from saka.utils.playback import playback_audio, stop_playback
 from saka.utils.speech_to_text import listen_to_audio, transcribe
 from saka.utils.wake import listen_for_wakeword
+from saka.server.server import (
+    start_websocket_server,
+    broadcast_message,
+    broadcast_listening,
+)
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--rvc", type=bool, default=False, help="Use RVC")
@@ -18,6 +23,8 @@ use_rvc: bool = args.rvc
 def on_wakeword(intents):
     print("Inside on_wakeword")
 
+    broadcast_listening()
+
     listen_to_audio()
     sentence = transcribe()
     print(sentence)
@@ -25,6 +32,8 @@ def on_wakeword(intents):
     intent = parse_intent(sentence, intents)
     response = generate_response(intent)
     print(response)
+
+    broadcast_message(response)
 
     generate_speech(response)
 
@@ -38,6 +47,9 @@ def on_wakeword(intents):
 
 def main():
     load_dotenv()
+
+    ws_thread = threading.Thread(target=start_websocket_server, daemon=True)
+    ws_thread.start()
 
     Path("audio").mkdir(parents=True, exist_ok=True)
 

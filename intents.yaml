@@ -69,6 +69,19 @@ intents:
         - "should i {indecisive_action}"
         - "do you think i should {indecisive_action}"
         - "ask the magic 8 ball [if] i [should] {indecisive_action}"
+  WikiSearch:
+    data:
+      - sentences:
+        - "search wikipedia for {wiki_query}"
+        - "what [is] {wiki_query}"
+        - "who [is] {wiki_query}"
+  WebSearch:
+    data:
+      - sentences:
+        - "search [the] [web] for {search_query}"
+        - "when [is] {search_query}"
+        - "why [is] {search_query}"
+        - "how [does] {search_query}"
 lists:
   repeat:
     wildcard: true
@@ -96,6 +109,10 @@ lists:
       - "divide"
       - "divided"
   indecisive_action:
+    wildcard: true
+  wiki_query:
+    wildcard: true
+  search_query:
     wildcard: true
 skip_words:
   - "please"
