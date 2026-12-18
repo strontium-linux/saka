@@ -73,8 +73,8 @@ intents:
     data:
       - sentences:
         - "search wikipedia for {wiki_query}"
-        - "what [is] [the] {wiki_query}"
-        - "who [is] [the] {wiki_query}"
+        - "what [is] [(the | a)] {wiki_query}"
+        - "who [is] [(the | a)] {wiki_query}"
   WebSearch:
     data:
       - sentences:
