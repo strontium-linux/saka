@@ -83,6 +83,16 @@ intents:
         - "where [is] {search_query}"
         - "why [is] {search_query}"
         - "how [does] {search_query}"
+  Greetings:
+    data:
+      - sentences:
+        - "hi"
+        - "hello"
+        - "greetings"
+        - "salutations"
+        - "hey"
+        - "yo"
+        - "whats up"
 lists:
   repeat:
     wildcard: true

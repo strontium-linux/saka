@@ -1,5 +1,14 @@
-import hassil
+import hassil, yaml
 from saka.integrations.home_assistant import get_areas, get_devices
+
+
+def open_intents() -> hassil.Intents:
+    with open("intents.yaml", "r", encoding="utf-8") as f:
+        intents_dict = yaml.safe_load(f)
+
+    intents = hassil.Intents.from_dict(intents_dict)
+
+    return intents
 
 
 def parse_intent(

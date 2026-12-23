@@ -1,7 +1,7 @@
-import yaml, hassil, argparse, threading
+import argparse, threading
 from dotenv import load_dotenv
 from pathlib import Path
-from saka.utils.intents import parse_intent
+from saka.utils.intents import parse_intent, open_intents
 from saka.utils.response import generate_response
 from saka.utils.speech import setup_voice, generate_speech
 from saka.utils.rvc import convert_audio, apply_rvc_config
@@ -58,10 +58,7 @@ def main():
 
     Path("audio").mkdir(parents=True, exist_ok=True)
 
-    with open("intents.yaml", "r", encoding="utf-8") as f:
-        intents_dict = yaml.safe_load(f)
-
-    intents = hassil.Intents.from_dict(intents_dict)
+    intents = open_intents()
 
     setup_voice()
     if use_rvc:

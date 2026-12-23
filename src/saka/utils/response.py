@@ -133,6 +133,8 @@ def generate_response(intent: hassil.RecognizeResult | None) -> str:
                 return "Please state what you want to search"
             return search_web(query)
         return search_web(intent.original_text)
+    elif intent_name == "Greetings":
+        return "Hi there. How can I help you?"
     else:
         return "Sorry, I couldn't understand"
 
