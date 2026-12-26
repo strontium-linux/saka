@@ -4,6 +4,7 @@ from num2words import num2words
 from saka.integrations.home_assistant import process_ha_conversation
 from saka.integrations.wikipedia import search_wikipedia
 from saka.integrations.ddgs import search_web
+from saka.server.server import broadcast_command
 
 
 def generate_response(intent: hassil.RecognizeResult | None) -> str:
@@ -135,6 +136,10 @@ def generate_response(intent: hassil.RecognizeResult | None) -> str:
         return search_web(intent.original_text)
     elif intent_name == "Greetings":
         return "Hi there. How can I help you?"
+    elif intent_name == "PlayMusic":
+        song_name = slots["song"]
+        broadcast_command("PlayMusic", {"song_name": song_name})
+        return f"Sure, playing {song_name} on YouTube Music"
     else:
         return "Sorry, I couldn't understand"
 

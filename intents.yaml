@@ -93,6 +93,10 @@ intents:
         - "hey"
         - "yo"
         - "whats up"
+  PlayMusic:
+    data:
+      - sentences:
+        - "play {song} [on youtube music]"
 lists:
   repeat:
     wildcard: true
@@ -124,6 +128,8 @@ lists:
   wiki_query:
     wildcard: true
   search_query:
+    wildcard: true
+  song:
     wildcard: true
 skip_words:
   - "please"

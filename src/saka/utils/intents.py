@@ -1,5 +1,4 @@
 import hassil, yaml
-from saka.integrations.home_assistant import get_areas, get_devices
 
 
 def open_intents() -> hassil.Intents:
@@ -12,11 +11,8 @@ def open_intents() -> hassil.Intents:
 
 
 def parse_intent(
-    sentence: str, intents: hassil.Intents
+    sentence: str, intents: hassil.Intents, areas: list[str], devices: list[str]
 ) -> hassil.RecognizeResult | None:
-    areas = get_areas()
-    devices = get_devices()
-
     slot_lists: dict[str, hassil.SlotList] = {
         "area": hassil.TextSlotList.from_tuples(
             [(name.lower(), name) for name in areas]

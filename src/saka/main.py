@@ -1,4 +1,4 @@
-import argparse, threading
+import argparse, threading, hassil
 from dotenv import load_dotenv
 from pathlib import Path
 from saka.utils.intents import parse_intent, open_intents
@@ -14,15 +14,23 @@ from saka.server.server import (
     broadcast_listening,
     broadcast_prompt,
 )
+from saka.integrations.home_assistant import get_areas, get_devices
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--rvc", type=bool, default=False, help="Use RVC")
 args = parser.parse_args()
 use_rvc: bool = args.rvc
 
+intents: hassil.Intents | None = None
+areas: list[str] = []
+devices: list[str] = []
 
-def on_wakeword(intents):
+
+def on_wakeword():
     print("Inside on_wakeword")
+
+    if intents is None:
+        return
 
     broadcast_listening()
 
@@ -32,7 +40,7 @@ def on_wakeword(intents):
 
     broadcast_prompt(sentence)
 
-    intent = parse_intent(sentence, intents)
+    intent = parse_intent(sentence, intents, areas, devices)
     response = generate_response(intent)
     print(response)
 
@@ -51,6 +59,8 @@ def on_wakeword(intents):
 
 
 def main():
+    global intents, areas, devices
+
     load_dotenv()
 
     ws_thread = threading.Thread(target=start_websocket_server, daemon=True)
@@ -64,7 +74,10 @@ def main():
     if use_rvc:
         apply_rvc_config("miku", "models/miku.pth", "models/miku.index")
 
-    listen_for_wakeword(lambda: on_wakeword(intents))
+    areas = get_areas()
+    devices = get_devices()
+
+    listen_for_wakeword(lambda: on_wakeword())
 
 
 if __name__ == "__main__":

@@ -37,6 +37,11 @@ def broadcast_prompt(prompt: str):
     broadcast_raw(broadcast_data)
 
 
+def broadcast_command(command: str, params: dict):
+    broadcast_data = {"type": "command", "command": command, "params": params}
+    broadcast_raw(broadcast_data)
+
+
 def broadcast_raw(raw: object):
     if loop is None:
         return
