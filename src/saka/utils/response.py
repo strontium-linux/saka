@@ -5,6 +5,7 @@ from saka.integrations.home_assistant import process_ha_conversation
 from saka.integrations.wikipedia import search_wikipedia
 from saka.integrations.ddgs import search_web
 from saka.server.server import broadcast_command
+from saka.utils.playback import playback_audio
 
 
 def generate_response(intent: hassil.RecognizeResult | None) -> str:
@@ -140,6 +141,9 @@ def generate_response(intent: hassil.RecognizeResult | None) -> str:
         song_name = slots["song"]
         broadcast_command("PlayMusic", {"song_name": song_name})
         return f"Sure, playing {song_name} on YouTube Music"
+    elif intent_name == "Fart":
+        playback_audio("assets/fart.mp3")
+        return "Oops I farted"
     else:
         return "Sorry, I couldn't understand"
 

@@ -97,6 +97,11 @@ intents:
     data:
       - sentences:
         - "play {song} [on youtube music]"
+  Fart:
+    data:
+      - sentences:
+        - "[(make|create)] [a] fart [sound] [for me]"
+        - "pull my finger"
 lists:
   repeat:
     wildcard: true
