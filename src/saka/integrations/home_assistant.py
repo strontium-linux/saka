@@ -4,6 +4,10 @@ import requests, os, json
 def get_areas() -> list[str]:
     url = os.getenv("HOME_ASSISTANT_ADDRESS")
     token = os.getenv("HOME_ASSISTANT_TOKEN")
+
+    if not check_valid_ha_setup(url, token):
+        return []
+
     headers = {"Authorization": f"Bearer {token}"}
 
     try:
@@ -27,6 +31,10 @@ def get_areas() -> list[str]:
 def get_devices() -> list[str]:
     url = os.getenv("HOME_ASSISTANT_ADDRESS")
     token = os.getenv("HOME_ASSISTANT_TOKEN")
+
+    if not check_valid_ha_setup(url, token):
+        return []
+
     headers = {"Authorization": f"Bearer {token}"}
 
     try:
@@ -51,6 +59,10 @@ def get_devices() -> list[str]:
 def process_ha_conversation(text: str) -> str:
     url = os.getenv("HOME_ASSISTANT_ADDRESS")
     token = os.getenv("HOME_ASSISTANT_TOKEN")
+
+    if not check_valid_ha_setup(url, token):
+        return "Check Home Assistant setup"
+
     headers = {"Authorization": f"Bearer {token}"}
 
     response = requests.post(
@@ -63,3 +75,13 @@ def process_ha_conversation(text: str) -> str:
     message = body["response"]["speech"]["plain"]["speech"]
 
     return message
+
+
+def check_valid_ha_setup(url: str | None, token: str | None) -> bool:
+    if not url or not token:
+        return False
+
+    if not url.strip() or not token.strip():
+        return False
+
+    return True
