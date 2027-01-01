@@ -1,8 +1,10 @@
-import openwakeword
+import openwakeword, openwakeword.utils
 import sounddevice as sd
 import numpy as np
 from typing import cast, Callable
 from saka.utils.playback import stop_playback
+
+openwakeword.utils.download_models()
 
 model = openwakeword.Model(
     wakeword_models=["wakeword/hey_strontium.onnx"], inference_framework="onnx"
