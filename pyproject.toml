@@ -10,7 +10,7 @@ dependencies = [
 	"setuptools<81",
 	"pyjokes",
 	"openwakeword",
-	"numpy",
+	"numpy<2",
 	"pyroasts",
 	"sounddevice",
 	"soundfile",
