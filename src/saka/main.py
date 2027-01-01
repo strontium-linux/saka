@@ -1,4 +1,4 @@
-import argparse, threading, hassil
+import argparse, threading, hassil, openwakeword.utils
 from dotenv import load_dotenv
 from pathlib import Path
 from saka.utils.intents import parse_intent, open_intents
@@ -74,6 +74,7 @@ def main():
     intents = open_intents()
 
     setup_voice()
+    openwakeword.utils.download_models()
     if rvc_model is not None:
         apply_rvc_config(rvc_model, rvc_model, "" if rvc_index is None else rvc_index)
 
