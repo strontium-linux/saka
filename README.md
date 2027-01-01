@@ -36,6 +36,8 @@ saka
 
 To pass a voice for RVC, pass `--rvc models/your_model.pth`. Any RVC `pth` model will do.
 
+To pass an index for RVC, oass `--index models/your_index.index`.
+
 ## License
 
 Saka, like other Strontium Linux projects, is licensed under the [Apache 2.0 License](./LICENSE)

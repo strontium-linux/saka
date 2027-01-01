@@ -17,9 +17,12 @@ from saka.server.server import (
 from saka.integrations.home_assistant import get_areas, get_devices
 
 parser = argparse.ArgumentParser()
-parser.add_argument("--rvc", type=bool, default=False, help="Use RVC")
+parser.add_argument("--rvc", type=str, default=None, help="Path to RVC model")
+parser.add_argument("--index", type=str, default=None, help="Path to RVC index")
+
 args = parser.parse_args()
-use_rvc: bool = args.rvc
+rvc_model: str | None = args.rvc
+rvc_index: str | None = args.index
 
 intents: hassil.Intents | None = None
 areas: list[str] = []
@@ -48,12 +51,12 @@ def on_wakeword():
 
     generate_speech(response)
 
-    if use_rvc:
-        convert_audio("miku")
+    if rvc_model is not None:
+        convert_audio(rvc_model)
 
     set_busy(False)
 
-    playback_audio("audio/out_edited.wav" if use_rvc else "audio/out.wav")
+    playback_audio("audio/out_edited.wav" if rvc_model is not None else "audio/out.wav")
 
     print("Reached the end of on_wakeword")
 
@@ -71,8 +74,8 @@ def main():
     intents = open_intents()
 
     setup_voice()
-    if use_rvc:
-        apply_rvc_config("miku", "models/miku.pth", "models/miku.index")
+    if rvc_model is not None:
+        apply_rvc_config(rvc_model, rvc_model, "" if rvc_index is None else rvc_index)
 
     areas = get_areas()
     devices = get_devices()
